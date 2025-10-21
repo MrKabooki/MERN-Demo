@@ -1,9 +1,18 @@
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
-import LoginPage from './pages/LoginPage.tsx';
 
-function App(){
+import LoginPage from './pages/LoginPage.tsx';
+import CardPage from './pages/CardPage.tsx';
+
+function App() {
   return (
-    <LoginPage />
+    <Router>
+      <Routes>
+        <Route path="/" element={<LoginPage />} />
+        <Route path="/cards" element={<CardPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Router>
   );
 }
 
